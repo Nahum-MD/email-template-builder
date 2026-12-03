@@ -1,0 +1,343 @@
+/* Estilos que complementan App.css (importar DESPUÉS de App.css).
+   Hacen que el lienzo, la vista previa y el HTML exportado se vean igual. */
+
+/* LIENZO: bloques sin relleno extra para que coincida con el email real */
+
+.canvas-block {
+  padding: 0;
+  margin-bottom: 0;
+  background: transparent;
+}
+
+.canvas-block .delete-block-btn {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 5;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.canvas-block:hover .delete-block-btn,
+.canvas-block.selected .delete-block-btn,
+.canvas-block .delete-block-btn:focus-visible {
+  opacity: 1;
+}
+
+/* AVISOS DEL CONSTRUCTOR */
+
+.workspace .draft-notice,
+.workspace .editing-label {
+  margin-top: 15px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.workspace .draft-notice {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+}
+
+.workspace .editing-label {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+}
+
+/* PANEL DE PROPIEDADES */
+
+.property-variables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 15px;
+}
+
+.properties-panel input[type="text"],
+.properties-panel input[type="url"] {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.properties-panel input[type="text"]:focus,
+.properties-panel input[type="url"]:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* VISTA PREVIA */
+
+.email-preview-canvas {
+  width: 100%;
+  max-width: 600px;
+  min-height: 120px;
+  margin: 0 auto;
+  border: 1px solid #e2e8f0;
+  /* auto en vez de hidden: el contenido ancho se desplaza en vez de cortarse */
+  overflow-x: auto;
+}
+
+.preview-empty {
+  padding: 30px 20px;
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.preview-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.preview-actions .export-btn,
+.preview-actions .test-btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .preview-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* CAMPOS DE BLOQUES ESTRUCTURALES (columnas / enlaces) */
+
+.column-item-fields {
+  margin: 14px 0;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.column-item-title {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #475569;
+  text-transform: none;
+}
+
+.social-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.remove-item-btn {
+  border: none;
+  background: transparent;
+  color: #dc2626;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.remove-item-btn:hover {
+  text-decoration: underline;
+}
+
+/* ESPACIOS FANTASMA: .email-body forzaba 20px fijos sin importar el padding
+   que el usuario pusiera en cada bloque; ahora el lienzo coincide con el
+   HTML exportado, que no tiene ningún padding extra alrededor del contenido. */
+
+.email-body {
+  padding: 0 !important;
+}
+
+/* TEXTO ENRIQUECIDO (negritas y color por palabra) */
+
+.rich-text-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rich-text-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rich-text-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #f8fafc;
+  color: #172033;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.rich-text-btn:hover {
+  background: #eff6ff;
+  border-color: #2563eb;
+}
+
+.rich-text-color {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #f8fafc;
+  cursor: pointer;
+  font-size: 14px;
+  justify-content: center;
+  position: relative;
+}
+
+.rich-text-color input[type='color'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+
+.rich-text-hint {
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: normal;
+}
+
+/* ESPACIO ENTRE BLOQUES: .canvas-block tenía un borde de 2px (transparente,
+   azul al seleccionar) que empujaba los bloques y separaba las imágenes.
+   Se cambia por un outline, que no ocupa espacio en el layout. */
+
+.canvas-block {
+  border: 0 !important;
+}
+
+.canvas-block[draggable='true']:hover {
+  border-color: transparent;
+  outline: 2px solid #93c5fd;
+  outline-offset: -2px;
+}
+
+.canvas-block.selected {
+  border: 0;
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}
+
+/* LIENZO MÁS ANGOSTO Y PROPIEDADES MÁS ANCHAS
+   El lienzo ocupa justo el ancho de un email (600px) y el espacio que sobra
+   se lo queda el panel de propiedades, para trabajar textos largos a gusto. */
+
+/* El ancho real de la plantilla deben ser 600px, no el de la columna.
+   Entre el panel (.editor-canvas) y el área de trabajo (.canvas-content)
+   había 90px de relleno que le robaban espacio a la plantilla, por eso el
+   HTML propio de 600px se desbordaba.
+   Columna = 600 (plantilla) + 24 (.canvas-content) + 32 (.editor-canvas) + 2 (borde) */
+
+.visual-editor {
+  grid-template-columns: 170px 658px minmax(300px, 1fr);
+}
+
+.editor-canvas {
+  padding: 16px;
+}
+
+.canvas-content {
+  padding: 12px;
+  /* Si una plantilla mide más de 600px, se desplaza aquí en vez de romper el panel */
+  overflow-x: auto;
+}
+
+.email-body {
+  width: 600px;
+  max-width: none;
+  margin: 0 auto;
+  /* outline en vez de border: el borde se comía 2px de los 600 */
+  border: 0;
+  outline: 1px solid #cbd5e1;
+  border-radius: 0;
+}
+
+/* El HTML propio no debe empujar el lienzo a lo ancho */
+.canvas-block > div > table {
+  max-width: 100%;
+}
+
+.properties-panel textarea {
+  min-height: 180px;
+}
+
+.rich-text-field textarea,
+.html-block-field textarea {
+  min-height: 240px;
+}
+
+.html-block-field textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: normal;
+  white-space: pre;
+  overflow: auto;
+}
+
+@media (max-width: 1280px) {
+  .visual-editor {
+    grid-template-columns: 160px minmax(0, 1fr) 280px;
+  }
+}
+
+/* FRAGMENTOS PREGRABADOS */
+
+.snippets-title {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.snippet-option {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.snippet-option:hover {
+  background: #fef3c7;
+  border-color: #f59e0b;
+}
+
+/* CASILLA DE VERIFICACIÓN EN PROPIEDADES */
+
+.properties-panel .checkbox-field span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: normal;
+  font-size: 13px;
+  color: #475569;
+}
+
+.properties-panel .checkbox-field input[type='checkbox'] {
+  width: auto;
+  accent-color: #2563eb;
+}
+
+/* BLOQUE DE HTML PROPIO: se pinta en un iframe aislado. El iframe es
+   transparente para que se vea el fondo elegido en Propiedades, y no
+   recibe clics para que el bloque se pueda seleccionar y arrastrar. */
+
+.html-block-render .html-email-frame {
+  background: transparent;
+  pointer-events: none;
+}

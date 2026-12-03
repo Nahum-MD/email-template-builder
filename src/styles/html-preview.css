@@ -1,0 +1,208 @@
+/* Importar HTML y vista previa fiel de emails completos.
+   Importar DESPUÉS de App.css y editor-polish.css. */
+
+/* HEADER */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.import-html-btn {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.import-html-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 600px) {
+  .import-html-btn {
+    padding: 10px;
+    font-size: 12px;
+  }
+}
+
+/* LAYOUT: un email completo necesita todo el ancho para verse como en el navegador */
+
+.editor-layout.is-html {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* VISTA PREVIA DEL EMAIL HTML */
+
+.email-preview-box.is-html,
+.email-preview-box.is-html.mobile {
+  padding: 0;
+  max-width: none;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.preview-subject-bar {
+  padding: 10px 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  color: #475569;
+  font-size: 13px;
+}
+
+.html-frame-wrapper {
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+}
+
+/* En móvil el iframe mide 375px, así se activan los @media del email */
+.email-preview-box.mobile .html-frame-wrapper {
+  width: 375px;
+  max-width: 100%;
+  border: 6px solid #172033;
+  border-radius: 18px;
+}
+
+.email-preview-box.mobile .preview-subject-bar {
+  width: 375px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.html-email-frame {
+  display: block;
+  border: 0;
+  background: #ffffff;
+}
+
+/* EDITOR DE CÓDIGO */
+
+.html-code-editor {
+  margin-top: 20px;
+}
+
+.html-code-editor label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #172033;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.html-code-editor textarea {
+  width: 100%;
+  min-height: 320px;
+  padding: 14px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: normal;
+  line-height: 1.5;
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+  resize: vertical;
+  outline: none;
+}
+
+.html-code-editor textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.html-code-editor small {
+  display: block;
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* MODAL DE IMPORTACIÓN */
+
+.create-modal.import-modal {
+  max-width: 600px;
+}
+
+.import-modal .html-paste textarea {
+  min-height: 130px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: normal;
+}
+
+.import-modal .file-selected {
+  margin-top: -8px;
+  color: #059669;
+  font-size: 13px;
+}
+
+.import-modal .form-error {
+  color: #dc2626;
+  font-size: 13px;
+}
+
+/* DROPZONE: arrastrar y soltar el archivo .html */
+
+.import-modal .dropzone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 2px dashed #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 13px;
+  font-weight: normal;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.import-modal .dropzone:hover,
+.import-modal .dropzone.dragging {
+  border-color: #0f6a5c;
+  background: #f0f9f7;
+}
+
+.import-modal .dropzone-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.import-modal .dropzone input[type='file'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+/* AVISO: etiquetas de Adobe Campaign detectadas */
+
+.esp-tags-banner {
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  color: #92400e;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
