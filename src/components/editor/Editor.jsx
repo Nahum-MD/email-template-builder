@@ -3,7 +3,7 @@ import { useState } from 'react';
 import BlocksPanel from './BlocksPanel';
 import EditorCanvas from './EditorCanvas';
 import PropertiesPanel from './PropertiesPanel';
-import snippets from '../../data/Snippets';
+import snippets from '../../data/snippets';
 
 // Contenido inicial para que lo que ves en el lienzo coincida con lo exportado.
 const DEFAULT_CONTENT = {
