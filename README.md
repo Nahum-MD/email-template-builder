@@ -97,7 +97,7 @@ src/
 
 ## Alcance
 
-MailStudio **diseña y exporta**; no envía correos. En un flujo real, el HTML exportado se carga en una plataforma de envío como Adobe Campaign, Salesforce Marketing Cloud o Mailchimp, que gestiona listas, personalización y entregabilidad. Implementar envío requiere un backend para proteger las credenciales, y queda fuera del alcance de este proyecto.
+MailStudio **diseña y exporta**; no envía correos. En un flujo real, el HTML exportado se carga en una plataforma de envío como Adobe Campaign, Salesforce Marketing Cloud o Mailchimp. El envío de campañas lo resuelve mi proyecto complementario, **[MailFlow](https://github.com/Nahum-MD/mailflow)**: contactos, campañas creadas con el HTML de MailStudio, envío con Resend y registro de cada correo.
 
 Las plantillas se guardan en el navegador (`localStorage`, alrededor de 5 MB), así que no se sincronizan entre dispositivos.
 
@@ -105,7 +105,6 @@ Las plantillas se guardan en el navegador (`localStorage`, alrededor de 5 MB), a
 
 - Deshacer y rehacer cambios en el editor.
 - Notificaciones y modales propios en lugar de `alert` y `confirm`.
-- Envío de pruebas mediante una función serverless.
 
 ## Autor
 
